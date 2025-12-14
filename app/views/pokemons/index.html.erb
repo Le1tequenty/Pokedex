@@ -1,0 +1,37 @@
+<div class="pokedex-container">
+  <h1>Pokedex</h1>
+
+  <%= form_with url: search_path, method: :get, local: true, class: "search-box" do |form| %>
+    <%= form.text_field :query, placeholder: "Nome ou ID (ex: pikachu)", value: params[:query] %>
+    <%= form.submit "Buscar" %>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <p style="color: white; background: red; padding: 10px; border-radius: 5px;">
+      <%= flash[:alert] %>
+    </p>
+  <% end %>
+
+  <% if @pokemon %>
+    <div id="resultado">
+      <h2><%= @pokemon['name'].capitalize %></h2>
+      
+      <%= image_tag @pokemon['sprites']['front_default'], width: 150 %>
+
+      <div class="stats">
+        <p><strong>Tipo:</strong> 
+          <%= @pokemon['types'].map { |t| t['type']['name'] }.join(', ') %>
+        </p>
+
+        <ul>
+          <% @pokemon['stats'].each do |stat| %>
+            <li>
+              <strong><%= stat['stat']['name'].capitalize %>:</strong> 
+              <%= stat['base_stat'] %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+</div>
